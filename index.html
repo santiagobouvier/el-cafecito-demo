@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Cafecito | ( buen café ) ( buenos momentos ) — demo</title>
+<meta name="description" content="Demo de página de inicio para El Cafecito: café y pastelería en Punta Carretas (José Scoseria 2453) y Pocitos (Miguel Barreiro 3293), Montevideo.">
+<meta name="theme-color" content="#151311">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/salon-scoseria.jpg">
+<style>
+:root{
+  --tinta:#151311; --tinta2:#221f1b; --carbon:#2d2924;
+  --papel:#f6f2ea; --papel2:#ece5d8; --hueso:#fffdf8;
+  --madera:#b57f4f; --madera2:#d9ae7f; --rosa:#e9c9c3;
+  --gris:#6f675d; --linea:rgba(21,19,17,.14);
+  --display:"Libre Caslon Display", "Times New Roman", serif;
+  --serif:"Libre Caslon Text", Georgia, serif;
+  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--tinta);background:var(--papel);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main,footer{overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.paren{font-family:var(--serif);font-size:13px;letter-spacing:.14em;text-transform:lowercase;color:var(--gris)}
+.paren::before{content:"( "}.paren::after{content:" )"}
+.h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,84px);line-height:.98;letter-spacing:-.01em}
+.h2 i{font-family:var(--serif);font-style:italic;font-size:.82em}
+.lead{font-size:clamp(16px,1.35vw,18.5px);color:#4a443c;max-width:52ch}
+
+/* aviso demo */
+.demo-bar{background:var(--tinta);color:#d8d1c6;font-size:12.5px;text-align:center;padding:8px 16px;letter-spacing:.02em;position:relative;z-index:61}
+.demo-bar b{color:#fff;font-weight:600}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:60;transition:background .45s var(--ease),box-shadow .45s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.nav.solid{background:rgba(246,242,234,.86);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--linea)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:46px;height:46px;border-radius:50%;background:var(--tinta);display:grid;place-items:center;flex:none}
+.brand .logo svg{width:32px}
+.brand b{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:14.5px;font-weight:500}
+.nav ul a{position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .35s var(--ease),background .3s,color .3s,box-shadow .35s}
+.btn-dark{background:var(--tinta);color:var(--papel)}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(21,19,17,.6)}
+.btn-line{border:1px solid currentColor}
+.btn-line:hover{background:var(--tinta);color:var(--papel)}
+.btn .arr{transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--linea);place-items:center}
+.menu-btn span{display:block;width:18px;height:1.5px;background:var(--tinta);position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--tinta);transition:transform .3s}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.drawer{position:fixed;inset:0;background:var(--tinta);color:var(--papel);z-index:70;display:flex;flex-direction:column;justify-content:center;padding:40px 28px;gap:10px;clip-path:circle(0 at calc(100% - 46px) 46px);transition:clip-path .7s var(--ease);visibility:hidden}
+.drawer.open{clip-path:circle(150% at calc(100% - 46px) 46px);visibility:visible}
+.drawer a{font-family:var(--display);font-size:44px;line-height:1.15}
+.drawer .close{position:absolute;top:22px;right:22px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:22px}
+.drawer small{margin-top:28px;color:#a59c8f;font-size:14px}
+
+/* hero */
+.hero{padding:26px 0 70px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:center}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(52px,5.4vw,92px);line-height:.95;letter-spacing:-.02em}
+.hero h1 .row{display:flex;align-items:baseline;white-space:nowrap}
+.hero h1 .row+.row{margin-top:.08em}
+.hero h1 .p{display:inline-block;font-family:var(--serif);font-weight:400;color:var(--madera);transition:transform 1.3s var(--ease) .35s}
+.hero h1 .w{display:inline-block;overflow:hidden;padding:0 .08em}
+.hero h1 .w span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.hero h1 .row:nth-child(1) .p.l{transform:translateX(1.9em)}
+.hero h1 .row:nth-child(1) .p.r{transform:translateX(-1.9em)}
+.hero h1 .row:nth-child(2) .p.l{transform:translateX(2.9em)}
+.hero h1 .row:nth-child(2) .p.r{transform:translateX(-2.9em)}
+.hero h1 .row:nth-child(2) .w span{transition-delay:.12s}
+.loaded .hero h1 .p{transform:none!important}
+.loaded .hero h1 .w span{transform:none}
+.hero .lead{margin:30px 0 34px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:32px;margin-top:44px;padding-top:22px;border-top:1px solid var(--linea);flex-wrap:wrap}
+.hero .facts div{font-size:14px;color:var(--gris)}
+.hero .facts b{display:block;font-family:var(--display);font-weight:400;font-size:26px;color:var(--tinta);line-height:1.1}
+.fade{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.loaded .fade{opacity:1;transform:none}
+.loaded .fade.d1{transition-delay:.55s}.loaded .fade.d2{transition-delay:.7s}.loaded .fade.d3{transition-delay:.85s}
+
+.hero-media{position:relative;height:min(76vh,700px);min-height:520px}
+.hero-media .main{position:absolute;inset:0 0 0 12%;border-radius:220px 220px 18px 18px;overflow:hidden;clip-path:inset(100% 0 0 0 round 220px 220px 18px 18px);transition:clip-path 1.5s var(--ease) .2s}
+.loaded .hero-media .main{clip-path:inset(0 0 0 0 round 220px 220px 18px 18px)}
+.hero-media .main img{width:100%;height:118%;object-fit:cover;transform:scale(1.12);transition:transform 2.2s var(--ease) .2s;will-change:transform}
+.loaded .hero-media .main img{transform:scale(1)}
+.hero-media .mini{position:absolute;left:0;bottom:8%;width:38%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:6px solid var(--papel);box-shadow:0 30px 50px -28px rgba(0,0,0,.5);opacity:0;transform:translateY(30px) rotate(-4deg);transition:opacity 1s var(--ease) 1s,transform 1.2s var(--ease) 1s}
+.loaded .hero-media .mini{opacity:1;transform:rotate(-4deg)}
+.hero-media .mini img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;right:-10px;top:14%;width:132px;height:132px;border-radius:50%;background:var(--tinta);color:var(--papel);display:grid;place-items:center;opacity:0;transition:opacity 1s 1.3s}
+.loaded .badge{opacity:1}
+.badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.badge .cup{width:52px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.steam path{stroke-dasharray:18;stroke-dashoffset:18;animation:steam 2.8s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.6s}.steam path:nth-child(3){animation-delay:1.2s}
+@keyframes steam{0%{stroke-dashoffset:18;opacity:0}30%{opacity:1}70%{opacity:.9}100%{stroke-dashoffset:-18;opacity:0}}
+
+/* marquee */
+.marquee{background:var(--tinta);color:var(--papel);overflow:hidden;padding:22px 0;border-block:1px solid #000}
+.marquee .track{display:flex;width:max-content;animation:mq 46s linear infinite}
+.marquee span{font-family:var(--display);font-size:clamp(26px,3.2vw,42px);white-space:nowrap;padding-right:.5em}
+.marquee span i{font-family:var(--serif);color:var(--madera2);font-style:normal;padding:0 .35em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* café */
+.sec{padding:clamp(80px,11vw,150px) 0;scroll-margin-top:60px}
+.cafe .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,6vw,96px);align-items:center}
+.cafe-photo{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.cafe-photo img{width:100%;height:115%;object-fit:cover;object-position:62% 50%}
+.cafe-photo .tag{position:absolute;left:18px;bottom:18px;background:rgba(246,242,234,.92);backdrop-filter:blur(6px);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600}
+.cafe h2{margin:18px 0 22px}
+.drinks{margin-top:36px;border-top:1px solid var(--linea)}
+.drink{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--linea);transition:padding .4s var(--ease)}
+.drink:hover{padding-left:10px}
+.drink h3{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1}
+.drink p{font-size:14.5px;color:var(--gris);grid-column:1/-1;margin-top:-4px}
+.drink .shot{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--madera);font-weight:600}
+.note{font-size:13.5px;color:var(--gris);margin-top:18px}
+.note b{color:var(--tinta)}
+
+/* productos */
+.prod{background:var(--tinta);color:var(--papel);position:relative}
+.prod .paren{color:#a99f91}
+.prod .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:54px}
+.prod .lead{color:#c9c0b3}
+.prod-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
+.card{position:relative;border-radius:16px;overflow:hidden;background:#000}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover img{transform:scale(1.045)}
+.card figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.72));font-size:14px;color:#eee6da}
+.card figcaption b{display:block;font-family:var(--display);font-weight:400;font-size:26px;color:#fff;line-height:1.1}
+.card.big{grid-row:span 2;min-height:560px}
+.card.wide{grid-column:span 2;aspect-ratio:16/8}
+.card.sq{aspect-ratio:1/1}
+
+/* carta */
+.carta .top{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:46px}
+.carta .bean{width:150px;mix-blend-mode:multiply;transform-origin:50% 90%;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.tab{height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--linea);font-size:14.5px;font-weight:600;transition:background .3s,color .3s,border-color .3s}
+.tab[aria-selected="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.panel{display:none;grid-template-columns:repeat(2,1fr);gap:0 60px;background:var(--hueso);border:1px solid var(--linea);border-radius:18px;padding:16px 40px 28px}
+.panel.on{display:grid;animation:rise .6s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.item{padding:18px 0;border-bottom:1px dashed rgba(21,19,17,.18)}
+.item h4{font-family:var(--serif);font-weight:400;font-size:19px}
+.item p{font-size:14px;color:var(--gris);margin-top:2px}
+.carta .fine{font-size:13px;color:var(--gris);margin-top:18px}
+
+/* locales */
+.locales{background:var(--papel2)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:54px}
+.loc{background:var(--hueso);border-radius:20px;overflow:hidden;border:1px solid var(--linea);display:flex;flex-direction:column}
+.loc .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--tinta)}
+.loc .ph img{width:100%;height:120%;object-fit:cover;object-position:50% 40%}
+.loc .ph .pin{position:absolute;left:18px;top:18px;background:var(--papel);color:var(--tinta);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.loc .ph.typo{display:grid;place-items:center;color:var(--papel);text-align:center}
+.loc .ph.typo .big{font-family:var(--display);font-size:clamp(46px,6vw,80px);line-height:.95}
+.loc .ph.typo .big span{font-family:var(--serif);color:var(--madera2)}
+.loc .ph.typo small{display:block;margin-top:14px;font-size:13px;color:#b6ac9e;letter-spacing:.04em}
+.loc .body{padding:28px 30px 30px;display:flex;flex-direction:column;gap:18px;flex:1}
+.loc h3{font-family:var(--display);font-weight:400;font-size:38px;line-height:1}
+.loc .addr{font-size:16px;font-weight:600}
+.hours{width:100%;border-collapse:collapse;font-size:14.5px}
+.hours td{padding:9px 0;border-top:1px solid var(--linea)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours .muted{color:var(--gris);font-weight:500}
+.loc .extra{font-size:14px;color:var(--gris)}
+.loc .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.loc .btn{height:44px;font-size:14px}
+
+/* consulta demo */
+.consulta{background:var(--tinta);color:var(--papel)}
+.consulta .paren{color:#a99f91}
+.consulta .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,90px);align-items:start}
+.consulta .lead{color:#c9c0b3;margin-top:22px}
+.warn{margin-top:28px;border:1px dashed rgba(217,174,127,.55);border-radius:14px;padding:16px 18px;font-size:14px;color:#e4d9c8;display:flex;gap:12px}
+.warn svg{flex:none;margin-top:2px}
+.flow{background:#1e1b18;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px}
+.steps{display:flex;gap:6px;margin-bottom:26px}
+.steps i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--madera2);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.steps i.on::after{transform:scaleX(1)}
+.q{font-family:var(--display);font-size:28px;line-height:1.1;margin-bottom:6px}
+.qhelp{font-size:14px;color:#a99f91;margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.days{grid-template-columns:repeat(7,1fr)}
+.opt{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;text-align:left;transition:border-color .25s,background .25s,transform .25s var(--ease)}
+.opt:hover{border-color:rgba(255,255,255,.35)}
+.opt[aria-pressed="true"]{border-color:var(--madera2);background:rgba(217,174,127,.1)}
+.opt b{display:block;font-size:16px}
+.opt small{display:block;color:#a99f91;font-size:13px;margin-top:3px}
+.opt:disabled{opacity:.35;cursor:not-allowed}
+.day{text-align:center;padding:12px 4px}
+.day b{font-family:var(--display);font-weight:400;font-size:24px}
+.day small{text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.stepper{display:flex;align-items:center;gap:18px}
+.stepper button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.2);font-size:22px}
+.stepper button:hover{border-color:var(--madera2)}
+.stepper output{font-family:var(--display);font-size:54px;min-width:70px;text-align:center}
+.fnav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
+.fnav .back{color:#a99f91;font-size:14px;font-weight:600}
+.fnav .back:disabled{visibility:hidden}
+.btn-cream{background:var(--papel);color:var(--tinta)}
+.btn-cream:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.inline-note{font-size:13.5px;color:#d9ae7f;margin-top:14px;min-height:1em}
+.summary{display:grid;gap:12px}
+.sum-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.sum-row span{color:#a99f91}
+.preview{margin-top:18px;background:var(--papel);color:var(--tinta);border-radius:16px 16px 16px 4px;padding:16px 18px;font-size:14.5px;position:relative}
+.preview::before{content:"Vista previa del mensaje — no se envía";position:absolute;top:-10px;left:14px;background:var(--madera2);color:var(--tinta);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.done-note{margin-top:16px;font-size:13.5px;color:#a99f91}
+.stage{animation:rise .5s var(--ease)}
+
+/* footer */
+footer{background:#0d0c0b;color:#bdb4a7;padding:80px 0 34px}
+footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer .bigline{font-family:var(--display);color:var(--papel);font-size:clamp(30px,3vw,42px);line-height:1.1;white-space:nowrap}
+footer .bigline span{font-family:var(--serif);color:var(--madera2)}
+footer h5{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+footer p,footer a{font-size:14.5px}
+footer a:hover{color:#fff}
+footer .legal{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px;color:#7d756a}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.mask{clip-path:inset(12% 6% 12% 6% round 18px);transition:clip-path 1.4s var(--ease)}
+.mask.in{clip-path:inset(0 0 0 0 round 18px)}
+
+/* responsive */
+@media (max-width:980px){
+  .nav ul,.nav .btn{display:none}
+  .menu-btn{display:grid}
+  .hero .wrap,.cafe .wrap,.consulta .wrap{grid-template-columns:1fr}
+  .hero-media{order:-1;height:auto;min-height:0;aspect-ratio:4/4.3}
+  .hero{padding-top:12px}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .card.big{grid-column:span 2;grid-row:auto;min-height:0;aspect-ratio:4/3}
+  .card.wide{aspect-ratio:16/10}
+  .loc-grid{grid-template-columns:1fr}
+  footer .grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .wrap{width:calc(100% - 36px)}
+  .nav .wrap{height:66px}
+  .brand .logo{width:40px;height:40px}.brand .logo svg{width:28px}
+  .brand b{font-size:19px}
+  .hero h1{font-size:clamp(38px,11.2vw,60px)}
+  .hero-media .main{inset:0 0 0 8%}
+  .hero-media .mini{width:40%;bottom:-4%}
+  .badge{width:100px;height:100px;right:-6px}
+  .badge .cup{width:40px}
+  .hero .facts{gap:22px}
+  .hero .facts b{font-size:22px}
+  .prod-grid{grid-template-columns:1fr;gap:14px}
+  .card.big,.card.wide{grid-column:auto}
+  .card.sq,.card.wide,.card.big{aspect-ratio:4/3.4}
+  .carta .top{grid-template-columns:1fr}
+  .carta .bean{width:110px;justify-self:end;margin-top:-20px}
+  .panel{grid-template-columns:1fr;padding:6px 20px 18px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding-inline:18px;scrollbar-width:none}
+  .tab{flex:none}
+  .loc .body{padding:22px}
+  .flow{padding:22px 18px}
+  .opts.two{grid-template-columns:1fr}
+  .opts.days{grid-template-columns:repeat(4,1fr)}
+  footer .grid{grid-template-columns:1fr}
+  .drawer a{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.fade{opacity:1;transform:none}
+  .mask{clip-path:none}
+  .hero h1 .p,.hero h1 .w span{transform:none!important}
+  .hero-media .main{clip-path:none}
+  .hero-media .main img{transform:none}
+  .hero-media .mini{opacity:1;transform:rotate(-4deg)}
+  .badge{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>Demo de propuesta</b> · Página de ejemplo preparada por Digital Builders. No es el sitio oficial de El Cafecito.</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="El Cafecito, inicio">
+      <span class="logo"><svg viewBox="0 0 64 40" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4Q1 20 10 36"/><path d="M54 4Q63 20 54 36"/><path d="M19 11h21v9a10.5 10.5 0 0 1-21 0z"/><path d="M40 13.5h2.5a4.5 4.5 0 0 1 0 9H39"/></svg></span>
+      <b>El Cafecito</b>
+    </a>
+    <ul>
+      <li><a href="#cafe">Café</a></li>
+      <li><a href="#productos">Para acompañar</a></li>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#locales">Locales</a></li>
+    </ul>
+    <a href="#consulta" class="btn btn-dark">Consultar por una mesa <span class="arr">→</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="Menú">
+  <button class="close" id="closeBtn" aria-label="Cerrar menú">×</button>
+  <a href="#cafe">Café</a>
+  <a href="#productos">Para acompañar</a>
+  <a href="#carta">Carta</a>
+  <a href="#locales">Locales</a>
+  <a href="#consulta">Consultar mesa</a>
+  <small>Scoseria 2453 · Miguel Barreiro 3293</small>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="paren fade">cafetería en punta carretas y pocitos</p>
+        <h1 aria-label="Buen café, buenos momentos">
+          <span class="row"><span class="p l">(</span><span class="w"><span>buen café</span></span><span class="p r">)</span></span>
+          <span class="row"><span class="p l">(</span><span class="w"><span>buenos momentos</span></span><span class="p r">)</span></span>
+        </h1>
+        <p class="lead fade d1">Espresso, flat white y cortados bien hechos, con medialunas, chipá, scones y tortas para acompañar. Dos esquinas de barrio en Montevideo para frenar un rato.</p>
+        <div class="ctas fade d2">
+          <a href="#consulta" class="btn btn-dark">Consultar por una mesa <span class="arr">→</span></a>
+          <a href="#carta" class="btn btn-line">Ver la carta</a>
+        </div>
+        <div class="facts fade d3">
+          <div><b>4,9 ★</b>en Google · Scoseria</div>
+          <div><b>2 locales</b>Punta Carretas y Pocitos</div>
+          <div><b>8 a 20 h</b>de lunes a sábado</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="main"><img src="img/salon-scoseria.jpg" alt="Salón de El Cafecito Scoseria: pared de ladrillo blanco, lámparas colgantes y mesas de madera" data-par="0.08"></div>
+        <div class="mini"><img src="img/frente-scoseria.jpg" alt="Frente negro de El Cafecito con mesas en la vereda"></div>
+        <div class="badge" aria-hidden="true">
+          <svg class="ring" viewBox="0 0 132 132"><defs><path id="circ" d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text fill="#d9ae7f" font-size="11.2" letter-spacing="3.2" font-family="Figtree, sans-serif" font-weight="600"><textPath href="#circ">( BUEN CAFÉ ) · ( BUENOS MOMENTOS ) ·</textPath></text></svg>
+          <svg class="cup" viewBox="0 0 48 52" fill="none" stroke="#f6f2ea" stroke-width="2.6" stroke-linecap="round"><g class="steam"><path d="M16 14c-3-3 3-5 0-9"/><path d="M24 14c-3-3 3-5 0-9"/><path d="M32 14c-3-3 3-5 0-9"/></g><path d="M8 22h28v10a14 14 0 0 1-28 0z"/><path d="M36 25h3a5.5 5.5 0 0 1 0 11h-4"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>espresso <i>( )</i> cortado <i>( )</i> flat white <i>( )</i> capuccino <i>( )</i> chipá <i>( )</i> tigré <i>( )</i> scon de queso <i>( )</i> roll de canela <i>( )</i> coffee tonic <i>( )</i> tostadas de pan de campo <i>( )</i></span>
+      <span>espresso <i>( )</i> cortado <i>( )</i> flat white <i>( )</i> capuccino <i>( )</i> chipá <i>( )</i> tigré <i>( )</i> scon de queso <i>( )</i> roll de canela <i>( )</i> coffee tonic <i>( )</i> tostadas de pan de campo <i>( )</i></span>
+    </div>
+  </div>
+
+  <section class="sec cafe" id="cafe">
+    <div class="wrap">
+      <div class="cafe-photo mask rv"><img src="img/cafe-cookie.jpg" alt="Taza de café negro junto a una cookie con chocolate y una tartaleta" data-par="0.06"><span class="tag">( el café, primero )</span></div>
+      <div>
+        <p class="paren rv">la barra</p>
+        <h2 class="h2 rv d1">Café de taza chica, <i>de los que se toman sin apuro.</i></h2>
+        <p class="lead rv d2">La carta arranca por lo clásico y suma versiones frías para el verano. Hay opción de leche vegetal de avena.</p>
+        <div class="drinks">
+          <div class="drink rv"><h3>Espresso</h3><span class="shot">corto e intenso</span><p>Café negro, simple o doble.</p></div>
+          <div class="drink rv"><h3>Cortado</h3><span class="shot">1 shot</span><p>Un shot de café con leche espumada, pequeño.</p></div>
+          <div class="drink rv"><h3>Flat white</h3><span class="shot">doble shot</span><p>Doble shot de café con leche espumada.</p></div>
+          <div class="drink rv"><h3>Capuccino</h3><span class="shot">doble shot</span><p>Doble shot de café con leche espumada grande.</p></div>
+          <div class="drink rv"><h3>Coffee tonic</h3><span class="shot">frío</span><p>Para los días de calor, junto al orange coffee y el iced latte.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec prod" id="productos">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="paren rv">para acompañar</p>
+          <h2 class="h2 rv d1">Lo dulce, lo salado <i>y la merienda larga.</i></h2>
+        </div>
+        <p class="lead rv d2">Pastelería en la vitrina, tartas saladas y tostadas de pan de campo de masa madre. Fotos reales de El Cafecito Scoseria.</p>
+      </div>
+      <div class="prod-grid">
+        <figure class="card big rv"><img src="img/mesa-merienda.jpg" alt="Mesa de madera con scones, croissant, cookie, tartaleta y un café negro" loading="lazy" style="object-position:42% 50%"><figcaption><b>Mesa de merienda</b>Scones, croissant, cookie y un café.</figcaption></figure>
+        <figure class="card wide rv d1"><img src="img/tartas.jpg" alt="Dos tartas saladas con vegetales sobre platos negros" loading="lazy"><figcaption><b>Tartas saladas</b>Masa de harina integral con semillas.</figcaption></figure>
+        <figure class="card sq rv d2"><img src="img/pasteleria.jpg" alt="Tartaleta con frutos rojos en primer plano, scones y croissant detrás" loading="lazy"><figcaption><b>Recién horneado</b>La vitrina cambia según el día.</figcaption></figure>
+        <figure class="card sq rv d3"><img src="img/fachada-scoseria.jpg" alt="Fachada de El Cafecito Scoseria con pizarra y bicicletas en la vereda" loading="lazy"><figcaption><b>Para llevar</b>Pasás, pedís y seguís.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec carta" id="carta">
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <p class="paren rv">menú · el cafecito</p>
+          <h2 class="h2 rv d1">La carta, <i>tal cual la escriben ellos.</i></h2>
+        </div>
+        <img class="bean rv d2" src="img/grano-ilustracion.jpg" alt="Ilustración del grano de café de la carta de El Cafecito, tomando un café" loading="lazy">
+      </div>
+      <div class="tabs" role="tablist" aria-label="Secciones de la carta">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Bebidas calientes</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Bebidas frías</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Dulces</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">Salados</button>
+      </div>
+      <div class="panel on" id="p1" role="tabpanel" aria-labelledby="t1">
+        <div class="item"><h4>Espresso</h4><p>Café negro, corto e intenso</p></div>
+        <div class="item"><h4>Espresso doble</h4><p>Café negro, doble e intenso</p></div>
+        <div class="item"><h4>Americano</h4><p>Café negro, largo y suave</p></div>
+        <div class="item"><h4>Americano doble</h4><p>Café negro, largo y fuerte</p></div>
+        <div class="item"><h4>Cortado</h4><p>Un shot de café con leche espumada pequeño</p></div>
+        <div class="item"><h4>Macchiato</h4><p>Doble shot de café con una mancha de espuma de leche</p></div>
+        <div class="item"><h4>Latte</h4><p>Un shot de café con leche espumada grande</p></div>
+        <div class="item"><h4>Capuccino</h4><p>Doble shot de café con leche espumada grande</p></div>
+        <div class="item"><h4>Flat white</h4><p>Doble shot de café con leche espumada</p></div>
+        <div class="item"><h4>Caramel latte</h4><p>Un shot de café con leche espumada, caramelo líquido y decorado con más caramelo</p></div>
+        <div class="item"><h4>Mocaccino</h4><p>Shot de café con chocolate, cacao y leche espumado</p></div>
+        <div class="item"><h4>Submarino</h4><p>Leche espumada y barrita de chocolate para sumergir</p></div>
+        <div class="item"><h4>Chocolate caliente</h4><p>&nbsp;</p></div>
+        <div class="item"><h4>Carajillo</h4><p>Grappamiel premium nacional, shot de café y espuma de leche</p></div>
+        <div class="item"><h4>Té Twinings</h4><p>&nbsp;</p></div>
+      </div>
+      <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+        <div class="item"><h4>Orange coffee</h4></div>
+        <div class="item"><h4>Coffee tonic</h4></div>
+        <div class="item"><h4>Iced americano</h4><p>Café negro, largo y suave</p></div>
+        <div class="item"><h4>Iced latte</h4><p>Un shot de café con leche espumada grande</p></div>
+        <div class="item"><h4>Iced capu</h4><p>Doble shot de café con leche espumada grande</p></div>
+        <div class="item"><h4>Iced caramel</h4><p>Un shot de café con leche espumada, caramelo líquido y decorado con más caramelo</p></div>
+        <div class="item"><h4>Exprimido de naranja</h4></div>
+        <div class="item"><h4>Limonada</h4><p>Limón, menta y jengibre</p></div>
+        <div class="item"><h4>Naranjada</h4><p>Naranja y albahaca</p></div>
+        <div class="item"><h4>Licuados</h4><p>Consultar sabores</p></div>
+        <div class="item"><h4>Agua con / sin gas · Refrescos</h4></div>
+      </div>
+      <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+        <div class="item"><h4>Bowl de yogur fit</h4><p>Con granola casera y frutas de estación</p></div>
+        <div class="item"><h4>Mini alfajor de maicena</h4></div>
+        <div class="item"><h4>Cheesecake</h4></div>
+        <div class="item"><h4>Carrot cake</h4><p>Con frosting de queso y nueces</p></div>
+        <div class="item"><h4>Alfajor premium</h4><p>Surprise o oreo, negro o blanco</p></div>
+        <div class="item"><h4>Croissant de almendras</h4><p>Relleno de pasta de almendras con almendras laminadas</p></div>
+        <div class="item"><h4>Tigré</h4><p>Harina de almendras con corazón de chocolate o pistachos</p></div>
+        <div class="item"><h4>Roll de canela</h4><p>Con mucho frosting</p></div>
+        <div class="item"><h4>Alfajor vegano</h4><p>Con crema de maní, ganache de chocolate y frutos rojos</p></div>
+        <div class="item"><h4>Cookie con crema de maní</h4><p>Con dulce de leche y chocolate</p></div>
+        <div class="item"><h4>Cookie de avena y chocolate</h4></div>
+      </div>
+      <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
+        <div class="item"><h4>Pan de nuez</h4><p>Relleno de queso crema, bondiola y rúcula o capresse</p></div>
+        <div class="item"><h4>Tarta salada</h4><p>Masa de harina integral con semillas</p></div>
+        <div class="item"><h4>Medialuna de manteca</h4><p>Rellena de jamón y queso</p></div>
+        <div class="item"><h4>Tostadas de pan de campo</h4><p>De masa madre con dip de mermelada de la casa y queso crema</p></div>
+        <div class="item"><h4>Tostón de pan de campo</h4><p>De masa madre con dos huevos, palta y semillas</p></div>
+        <div class="item"><h4>Tostado</h4><p>Relleno de jamón y queso o capresse</p></div>
+        <div class="item"><h4>Croissant</h4><p>Relleno de jamón y queso o capresse</p></div>
+        <div class="item"><h4>Scon de queso</h4><p>Con dip de mermelada de la casa y queso crema, o relleno de jamón y queso</p></div>
+        <div class="item"><h4>Chipá</h4><p>Relleno de jamón y queso</p></div>
+        <div class="item"><h4>Extras</h4><p>Huevo · huevo revuelto</p></div>
+      </div>
+      <p class="fine">Transcripta del menú publicado por El Cafecito en Instagram. La disponibilidad puede variar según el local y el día; los precios se consultan en el local.</p>
+    </div>
+  </section>
+
+  <section class="sec locales" id="locales">
+    <div class="wrap">
+      <p class="paren rv">dos esquinas</p>
+      <h2 class="h2 rv d1">Elegí tu <i>Cafecito.</i></h2>
+      <div class="loc-grid">
+        <article class="loc rv">
+          <div class="ph"><img src="img/fachada-scoseria.jpg" alt="Fachada de El Cafecito en José Scoseria" loading="lazy" data-par="0.05"><span class="pin">Punta Carretas</span></div>
+          <div class="body">
+            <h3>Scoseria</h3>
+            <p class="addr">Dr. José Scoseria 2453, Montevideo</p>
+            <table class="hours" aria-label="Horario Scoseria">
+              <tr><td>Lunes a sábado</td><td>8 a 20 h</td></tr>
+              <tr><td>Domingo</td><td>10 a 20 h</td></tr>
+            </table>
+            <p class="extra">Consumo en el lugar y para llevar. El local de la pared de ladrillo y las lámparas colgantes.</p>
+            <div class="acts">
+              <a class="btn btn-dark" href="#consulta" data-pick="scoseria">Consultar mesa aquí</a>
+              <a class="btn btn-line" href="https://www.google.com/maps/place/El+Cafecito/@-34.915338,-56.1593202,17z/data=!4m6!3m5!1s0x959f812f9a4c1f9f:0x49a0a56beab5d578!8m2!3d-34.915338!4d-56.1593202" target="_blank" rel="noopener">Cómo llegar ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="loc rv d1">
+          <div class="ph typo">
+            <div><div class="big"><span>(</span> Barreiro <span>)</span></div><small>Miguel Barreiro 3293 · Pocitos</small></div>
+            <span class="pin">Pocitos</span>
+          </div>
+          <div class="body">
+            <h3>Barreiro</h3>
+            <p class="addr">Miguel Barreiro 3293, Montevideo</p>
+            <table class="hours" aria-label="Horario Barreiro">
+              <tr><td>Lunes a sábado</td><td>8 a 20 h</td></tr>
+              <tr><td>Domingo</td><td class="muted">Consultar horario</td></tr>
+            </table>
+            <p class="extra">Consumo en el lugar y para llevar. Acá funciona su ciclo de exposiciones de artistas locales.</p>
+            <div class="acts">
+              <a class="btn btn-dark" href="#consulta" data-pick="barreiro">Consultar mesa aquí</a>
+              <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=El+Cafecito+Miguel+Barreiro+3293+Montevideo" target="_blank" rel="noopener">Cómo llegar ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec consulta" id="consulta">
+    <div class="wrap">
+      <div>
+        <p class="paren rv">consultar por una mesa</p>
+        <h2 class="h2 rv d1">Contanos cuándo <i>y para cuántos.</i></h2>
+        <p class="lead rv d2">Así podría funcionar una consulta: elegís el local, el día, la franja y cuántas personas son, y el equipo responde según cómo esté el salón.</p>
+        <div class="warn rv d3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9ae7f" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg><span><b>Modo demostración.</b> Este flujo no reserva ni confirma mesas, no envía mensajes y no pide ni guarda datos personales. Sirve solo para mostrar la experiencia.</span></div>
+      </div>
+      <div class="flow rv d1" id="flow" aria-live="polite">
+        <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="stage"></div>
+        <p class="inline-note" id="inote"></p>
+        <div class="fnav">
+          <button class="back" id="back" disabled>← Volver</button>
+          <button class="btn btn-cream" id="next" disabled>Siguiente <span class="arr">→</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div><p class="bigline"><span>(</span> buen café <span>)</span><br><span>(</span> buenos momentos <span>)</span></p></div>
+      <div><h5>Scoseria</h5><p>Dr. José Scoseria 2453<br>Punta Carretas<br>Lun a sáb 8–20 · Dom 10–20</p></div>
+      <div><h5>Barreiro</h5><p>Miguel Barreiro 3293<br>Pocitos<br>Lun a sáb 8–20 · Dom: consultar</p></div>
+      <div><h5>Seguilos</h5><p><a href="https://www.instagram.com/elcafecito.uy/" target="_blank" rel="noopener">Instagram @elcafecito.uy ↗</a></p></div>
+    </div>
+    <div class="legal"><span>Demo no oficial preparada por Digital Builders como propuesta para El Cafecito. Fotos: material publicado por El Cafecito.</span><span>Horarios y carta tomados de Google Maps e Instagram (diciembre 2026).</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(()=>document.body.classList.add('loaded'),80);
+
+  // nav
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('solid',scrollY>30);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const drawer=document.getElementById('drawer'),mb=document.getElementById('menuBtn');
+  const setD=o=>{drawer.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+  mb.onclick=()=>setD(true);document.getElementById('closeBtn').onclick=()=>setD(false);
+  drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setD(false)));
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,.mask').forEach(el=>io.observe(el));
+
+  // parallax
+  const par=[...document.querySelectorAll('[data-par]')];
+  if(!reduce){
+    let tick=false;
+    const run=()=>{const vh=innerHeight;par.forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/vh;img.style.translate='0 '+(-p*parseFloat(img.dataset.par)*100-6)+'%';});tick=false};
+    addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});run();
+  }
+
+  // tabs
+  const tabs=[...document.querySelectorAll('.tab')];
+  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===t);document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',x===t)})}));
+
+  // ---- flujo demo de consulta ----
+  const LOCALES={
+    scoseria:{n:'Scoseria',z:'Punta Carretas',a:'Dr. José Scoseria 2453',dom:true},
+    barreiro:{n:'Barreiro',z:'Pocitos',a:'Miguel Barreiro 3293',dom:false}
+  };
+  const FRANJAS=[{id:'m',n:'Mañana',h:'8 a 12 h',domH:'10 a 12 h',fin:12},{id:'d',n:'Mediodía',h:'12 a 15 h',fin:15},{id:'t',n:'Tarde',h:'15 a 20 h',fin:20}];
+  const DIASL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const pasada=f=>st.day===0&&new Date().getHours()>=f.fin-1;
+  const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+  const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const st={step:0,local:null,day:null,franja:null,pers:2};
+  const stage=document.getElementById('stage'),next=document.getElementById('next'),back=document.getElementById('back'),inote=document.getElementById('inote');
+  const bars=[...document.querySelectorAll('.steps i')];
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);return d});
+  const fmt=d=>DIASL[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()];
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function domBarreiro(){return st.local==='barreiro'&&st.day!==null&&days[st.day].getDay()===0}
+  function valid(){
+    if(st.step===0)return !!st.local;
+    if(st.step===1)return st.day!==null;
+    if(st.step===2)return !!st.franja && !domBarreiro();
+    return true;
+  }
+  function render(){
+    bars.forEach((b,i)=>b.classList.toggle('on',i<=st.step));
+    inote.textContent='';
+    let h='';
+    if(st.step===0){
+      h='<p class="q">¿En qué local?</p><p class="qhelp">Paso 1 de 4</p><div class="opts two">'+
+      Object.entries(LOCALES).map(([k,l])=>'<button class="opt" data-local="'+k+'" aria-pressed="'+(st.local===k)+'"><b>'+l.n+'</b><small>'+l.z+' · '+l.a+'</small></button>').join('')+'</div>';
+    }else if(st.step===1){
+      h='<p class="q">¿Qué día?</p><p class="qhelp">Paso 2 de 4 · próximos 7 días</p><div class="opts days">'+
+      days.map((d,i)=>'<button class="opt day" data-day="'+i+'" aria-pressed="'+(st.day===i)+'"><small>'+(i===0?'hoy':DIAS[d.getDay()])+'</small><b>'+d.getDate()+'</b></button>').join('')+'</div>';
+    }else if(st.step===2){
+      const dom=days[st.day].getDay()===0;
+      h='<p class="q">¿En qué franja?</p><p class="qhelp">Paso 3 de 4 · '+esc(fmt(days[st.day]))+' en '+LOCALES[st.local].n+'</p><div class="opts">'+
+      FRANJAS.map(f=>'<button class="opt" data-franja="'+f.id+'" aria-pressed="'+(st.franja===f.id)+'"'+(domBarreiro()||pasada(f)?' disabled':'')+'><b>'+f.n+'</b><small>'+(pasada(f)?'ya no da el tiempo hoy':(dom&&f.domH?f.domH:f.h))+'</small></button>').join('')+'</div>';
+    }else if(st.step===3){
+      h='<p class="q">¿Cuántas personas?</p><p class="qhelp">Paso 4 de 4</p><div class="stepper"><button data-p="-1" aria-label="Una persona menos">−</button><output id="pers">'+st.pers+'</output><button data-p="1" aria-label="Una persona más">+</button></div>';
+    }else{
+      const l=LOCALES[st.local],f=FRANJAS.find(x=>x.id===st.franja),dom=days[st.day].getDay()===0;
+      const hr=dom&&f.domH?f.domH:f.h;
+      const p=st.pers+(st.pers===1?' persona':' personas');
+      h='<p class="q">Así llegaría tu consulta</p><p class="qhelp">Resumen · nada de esto se envía</p><div class="summary">'+
+      '<div class="sum-row"><span>Local</span><b>'+l.n+' · '+l.z+'</b></div>'+
+      '<div class="sum-row"><span>Día</span><b>'+esc(fmt(days[st.day]))+'</b></div>'+
+      '<div class="sum-row"><span>Franja</span><b>'+f.n+' ('+hr+')</b></div>'+
+      '<div class="sum-row"><span>Personas</span><b>'+p+'</b></div></div>'+
+      '<div class="preview">¡Hola, Cafecito '+l.n+'! Quería consultar si hay lugar para '+p+' el '+esc(fmt(days[st.day]))+' en la '+f.n.toLowerCase()+' ('+hr+'). ¡Gracias!</div>'+
+      '<p class="done-note">En el sitio real, este paso abriría el canal que El Cafecito elija para responder. En esta demo no se envía nada y la mesa no queda reservada.</p>';
+    }
+    stage.innerHTML='<div class="stage">'+h+'</div>';
+    if(domBarreiro()&&st.step===2) inote.textContent='Los domingos en Barreiro el horario se confirma directamente con el local.';
+    back.disabled=st.step===0;
+    next.innerHTML=st.step===4?'Empezar de nuevo <span class="arr">↺</span>':(st.step===3?'Ver resumen <span class="arr">→</span>':'Siguiente <span class="arr">→</span>');
+    next.disabled=!valid();
+  }
+  stage.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.local){st.local=b.dataset.local;st.franja=null}
+    if(b.dataset.day!==undefined){st.day=+b.dataset.day;st.franja=null}
+    if(b.dataset.franja)st.franja=b.dataset.franja;
+    if(b.dataset.p){st.pers=Math.min(12,Math.max(1,st.pers+ +b.dataset.p))}
+    render();
+  });
+  next.onclick=()=>{if(st.step===4){Object.assign(st,{step:0,local:null,day:null,franja:null,pers:2})}else if(valid())st.step++;render()};
+  back.onclick=()=>{if(st.step>0)st.step--;render()};
+  document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{st.local=a.dataset.pick;st.step=1;st.day=null;st.franja=null;render()}));
+  render();
+})();
+</script>
+</body>
+</html>
